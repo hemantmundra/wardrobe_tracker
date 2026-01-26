@@ -1,0 +1,46 @@
+<% content_for :title, @category.name %>
+
+<div class="w-full">
+  <%# Back link %>
+  <div class="mb-4">
+    <%= link_to "← All Categories", categories_path, class: "text-indigo-600 hover:text-indigo-800" %>
+  </div>
+
+  <%# Header %>
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-3xl font-bold text-gray-900"><%= @category.name %></h1>
+    <%= link_to new_clothing_item_path(clothing_item: { category_id: @category.id }),
+                class: "inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" do %>
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      Add <%= @category.name.singularize %>
+    <% end %>
+  </div>
+
+  <%# Filters %>
+  <%= render "shared/filters", url: category_path(@category), colors: @colors, tags: @tags %>
+
+  <%# Results count %>
+  <p class="text-sm text-gray-600 mb-4">
+    <%= pluralize(@clothing_items.size, "item") %> in this category
+  </p>
+
+  <%# Grid %>
+  <% if @clothing_items.any? %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <%= render partial: "clothing_items/clothing_item", collection: @clothing_items %>
+    </div>
+  <% else %>
+    <div class="text-center py-12">
+      <h3 class="text-sm font-medium text-gray-900">No items in this category</h3>
+      <p class="mt-1 text-sm text-gray-500">
+        <% if params[:q].present? || params[:color].present? || params[:tag].present? %>
+          Try adjusting your filters.
+        <% else %>
+          Add your first <%= @category.name.downcase.singularize %> to get started.
+        <% end %>
+      </p>
+    </div>
+  <% end %>
+</div>

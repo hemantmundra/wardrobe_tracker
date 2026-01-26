@@ -1,0 +1,49 @@
+<% content_for :title, "My Wardrobe" %>
+
+<div class="w-full">
+  <%# Header %>
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">My Wardrobe</h1>
+    <%= link_to new_clothing_item_path,
+                class: "inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" do %>
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      Add Item
+    <% end %>
+  </div>
+
+  <%# Filters %>
+  <%= render "shared/filters", url: clothing_items_path, colors: @colors, tags: @tags %>
+
+  <%# Results count %>
+  <p class="text-sm text-gray-600 mb-4">
+    <%= pluralize(@clothing_items.size, "item") %> found
+  </p>
+
+  <%# Grid %>
+  <% if @clothing_items.any? %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <%= render partial: "clothing_item", collection: @clothing_items %>
+    </div>
+  <% else %>
+    <div class="text-center py-12">
+      <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+      </svg>
+      <h3 class="mt-2 text-sm font-medium text-gray-900">No items found</h3>
+      <p class="mt-1 text-sm text-gray-500">
+        <% if params[:q].present? || params[:color].present? || params[:tag].present? %>
+          Try adjusting your filters.
+        <% else %>
+          Get started by adding your first clothing item.
+        <% end %>
+      </p>
+      <div class="mt-6">
+        <%= link_to "Add Item", new_clothing_item_path,
+                    class: "inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700" %>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,24 @@
+<% content_for :title, "Categories" %>
+
+<div class="w-full">
+  <h1 class="text-3xl font-bold text-gray-900 mb-6">Browse by Category</h1>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <% @categories.each do |category| %>
+      <%= link_to category_path(category),
+                  class: "block bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-200" do %>
+        <h2 class="text-xl font-semibold text-gray-900"><%= category.name %></h2>
+        <p class="mt-2 text-sm text-gray-500">
+          <%= pluralize(category.items_count, "item") %>
+        </p>
+      <% end %>
+    <% end %>
+  </div>
+
+  <% if @categories.empty? %>
+    <div class="text-center py-12">
+      <h3 class="text-sm font-medium text-gray-900">No categories yet</h3>
+      <p class="mt-1 text-sm text-gray-500">Categories will appear here once items are added.</p>
+    </div>
+  <% end %>
+</div>

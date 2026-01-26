@@ -1,0 +1,12 @@
+<% content_for :title, "Edit #{@clothing_item.name}" %>
+
+<div class="w-full max-w-2xl mx-auto">
+  <div class="mb-6">
+    <%= link_to "← Back to item", @clothing_item, class: "text-indigo-600 hover:text-indigo-800" %>
+  </div>
+
+  <div class="bg-white rounded-lg shadow-lg p-6">
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">Edit Item</h1>
+    <%= render "form", clothing_item: @clothing_item %>
+  </div>
+</div>

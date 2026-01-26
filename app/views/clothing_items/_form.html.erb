@@ -1,0 +1,126 @@
+<%# Shared form for new/edit %>
+<%= form_with model: clothing_item, class: "space-y-6" do |f| %>
+  <% if clothing_item.errors.any? %>
+    <div class="p-4 bg-red-50 border border-red-200 rounded-md">
+      <h3 class="text-sm font-medium text-red-800">
+        <%= pluralize(clothing_item.errors.count, "error") %> prevented this item from being saved:
+      </h3>
+      <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
+        <% clothing_item.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <%# Name %>
+    <div class="md:col-span-2">
+      <%= f.label :name, class: "block text-sm font-medium text-gray-700" %>
+      <%= f.text_field :name,
+                       class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
+                       placeholder: "e.g., Blue Oxford Shirt" %>
+    </div>
+
+    <%# Category %>
+    <div>
+      <%= f.label :category_id, "Category", class: "block text-sm font-medium text-gray-700" %>
+      <%= f.collection_select :category_id, @categories, :id, :name,
+                              { prompt: "Select a category" },
+                              { class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" } %>
+    </div>
+
+    <%# Brand %>
+    <div>
+      <%= f.label :brand, class: "block text-sm font-medium text-gray-700" %>
+      <%= f.text_field :brand,
+                       class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
+                       placeholder: "e.g., Uniqlo" %>
+    </div>
+
+    <%# Color %>
+    <div>
+      <%= f.label :color, class: "block text-sm font-medium text-gray-700" %>
+      <%= f.text_field :color,
+                       class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
+                       placeholder: "e.g., navy blue" %>
+    </div>
+
+    <%# Size %>
+    <div>
+      <%= f.label :size, class: "block text-sm font-medium text-gray-700" %>
+      <%= f.text_field :size,
+                       class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
+                       placeholder: "e.g., M, 32, 10.5" %>
+    </div>
+
+    <%# Purchase date %>
+    <div>
+      <%= f.label :purchase_date, class: "block text-sm font-medium text-gray-700" %>
+      <%= f.date_field :purchase_date,
+                       class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" %>
+    </div>
+
+    <%# Purchase price %>
+    <div>
+      <%= f.label :purchase_price, "Price ($)", class: "block text-sm font-medium text-gray-700" %>
+      <%= f.number_field :purchase_price,
+                         step: 0.01,
+                         min: 0,
+                         class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
+                         placeholder: "0.00" %>
+    </div>
+
+    <%# Description %>
+    <div class="md:col-span-2">
+      <%= f.label :description, class: "block text-sm font-medium text-gray-700" %>
+      <%= f.text_area :description,
+                      rows: 3,
+                      class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
+                      placeholder: "Add notes about this item..." %>
+    </div>
+
+    <%# Image %>
+    <div class="md:col-span-2">
+      <%= f.label :image, class: "block text-sm font-medium text-gray-700" %>
+      <% if clothing_item.image.attached? %>
+        <div class="mt-2 mb-3">
+          <%= image_tag clothing_item.image.variant(resize_to_fill: [150, 150]),
+                        class: "rounded-md" %>
+        </div>
+      <% end %>
+      <%= f.file_field :image,
+                       accept: "image/*",
+                       class: "mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" %>
+    </div>
+
+    <%# Tags %>
+    <div class="md:col-span-2">
+      <label class="block text-sm font-medium text-gray-700 mb-2">Tags</label>
+      <% if @tags.any? %>
+        <div class="flex flex-wrap gap-2">
+          <% @tags.each do |tag| %>
+            <label class="inline-flex items-center px-3 py-1 rounded-full border cursor-pointer hover:bg-gray-50
+                          <%= clothing_item.tags.include?(tag) ? 'bg-indigo-50 border-indigo-300' : 'border-gray-300' %>">
+              <%= f.check_box :tag_ids,
+                              { multiple: true, checked: clothing_item.tags.include?(tag), class: "sr-only" },
+                              tag.id,
+                              nil %>
+              <span class="text-sm <%= clothing_item.tags.include?(tag) ? 'text-indigo-700' : 'text-gray-700' %>">
+                <%= tag.name %>
+              </span>
+            </label>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="text-sm text-gray-500">No tags available yet.</p>
+      <% end %>
+    </div>
+  </div>
+
+  <%# Submit %>
+  <div class="flex items-center justify-end space-x-4 pt-4 border-t">
+    <%= link_to "Cancel", clothing_items_path, class: "text-gray-600 hover:text-gray-900" %>
+    <%= f.submit class: "px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer" %>
+  </div>
+<% end %>
